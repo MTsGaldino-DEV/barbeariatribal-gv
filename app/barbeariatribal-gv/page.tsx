@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ArrowUpRight, Baby, CalendarCheck, MapPin, Palette, Scissors, Sparkles } from "lucide-react";
+import { HeroVideo } from "@/components/hero-video";
 import { InstagramIcon } from "@/components/icons";
 import { PreviaShell } from "@/components/previa-shell";
 import { metadadosPrevia } from "@/lib/previa-meta";
@@ -25,6 +26,14 @@ const BAIRRO = "Centro, Governador Valadares/MG";
 export const metadata = metadadosPrevia(previa.nome, SLUG);
 
 const img = (n: string) => `/${SLUG}/${n}`;
+
+/*
+  Vídeo do hero (como na Peixoto): 13 cortes dos reels da casa, editados no EffectCraft em cima do drop de
+  "Down Below" (Roddy Ricch), trecho de 32,02s a 56,02s. A 60 BPM cada corte cai numa batida, e o fim do trecho
+  cai num compasso, então o loop emenda sem pulo. Por baixo fica o quadro do primeiro corte, que aparece na hora.
+*/
+const HERO_VIDEO = img("hero.mp4");
+const HERO_POSTER = img("hero-poster.webp");
 const label = "text-[0.68rem] font-semibold tracking-[0.26em] text-gold uppercase";
 const row =
   "group flex min-h-[72px] w-full items-center gap-4 rounded-[20px] bg-ink-3 px-5 py-4 text-left ring-1 ring-paper/[0.07] transition-[box-shadow,scale] duration-300 hover:ring-gold/50 active:scale-[0.98]";
@@ -81,16 +90,24 @@ function Selo({ size, className = "" }: { size: number; className?: string }) {
 export default function Pagina() {
   return (
     <PreviaShell nome={previa.nome} criada={previa.criada}>
+      {/* Desktop: o quadro do vídeo desfocado atrás do "celular". */}
+      <div aria-hidden="true" className="fixed inset-0 -z-10 hidden sm:block">
+        <Image src={HERO_POSTER} alt="" fill unoptimized sizes="100vw" className="scale-110 object-cover opacity-25 blur-2xl" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_30%,transparent,#0b0a09_75%)]" />
+      </div>
+
       <header className="relative isolate flex min-h-[min(74svh,620px)] flex-col justify-end overflow-hidden px-5 pb-8">
-        <Image
-          src={img("post14.jpg")}
-          alt="Cliente com corte degradê recém-feito na Barbearia Tribal"
-          fill
-          unoptimized
-          priority
-          sizes="(max-width: 480px) 100vw, 480px"
-          className="-z-20 object-cover object-[65%_38%]"
-        />
+        <HeroVideo src={HERO_VIDEO} poster={HERO_POSTER}>
+          <Image
+            src={HERO_POSTER}
+            alt="Barbeiro da Barbearia Tribal cortando o cabelo de um cliente diante do espelho dourado"
+            fill
+            unoptimized
+            priority
+            sizes="(max-width: 480px) 100vw, 480px"
+            className="object-cover"
+          />
+        </HeroVideo>
         <div
           aria-hidden="true"
           className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(11_10_9/0.7)_0%,transparent_22%,transparent_40%,rgb(11_10_9/0.85)_70%,#0b0a09_100%)]"
@@ -112,14 +129,12 @@ export default function Pagina() {
           <span className="block animate-[hero-rise_0.9s_ease-out_0.2s_both] font-display text-[0.95rem] font-black tracking-[0.42em] text-gold-soft uppercase motion-reduce:animate-none">
             Barbearia
           </span>
-          <span className="block animate-[hero-rise_0.9s_ease-out_0.4s_both] font-script text-[3.6rem] leading-[1.05] text-paper motion-reduce:animate-none">
-            Tribal
-          </span>
+          <span className="escrita block font-script text-[4.4rem] leading-[1.05] text-paper">Tribal</span>
         </h1>
-        <p className="mt-1 animate-[hero-rise_0.9s_ease-out_0.6s_both] text-center text-[0.7rem] font-semibold tracking-[0.3em] text-paper/80 uppercase motion-reduce:animate-none">
+        <p className="mt-1 animate-[hero-rise_0.9s_ease-out_1.7s_both] text-center text-[0.7rem] font-semibold tracking-[0.3em] text-paper/80 uppercase motion-reduce:animate-none">
           Corte · barba · desenhos
         </p>
-        <p className="mx-auto mt-3 flex animate-[hero-rise_0.9s_ease-out_0.8s_both] items-center gap-2 rounded-full bg-gold/10 px-4 py-2 text-[0.82rem] font-semibold text-paper ring-1 ring-gold/40 backdrop-blur-sm motion-reduce:animate-none">
+        <p className="mx-auto mt-3 flex animate-[hero-rise_0.9s_ease-out_1.9s_both] items-center gap-2 rounded-full bg-gold/10 px-4 py-2 text-[0.82rem] font-semibold text-paper ring-1 ring-gold/40 backdrop-blur-sm motion-reduce:animate-none">
           <MapPin aria-hidden="true" className="size-4 text-gold-soft" />
           {BAIRRO}
         </p>

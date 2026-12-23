@@ -24,3 +24,8 @@ pnpm-debug.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Material bruto do vídeo do hero (reels, música, projeto EffectCraft): fica só na máquina.
+/_work/
+/*.mp4
+/*.m4a

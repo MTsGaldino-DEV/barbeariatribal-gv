@@ -34,7 +34,7 @@ export function PreviaShell({
   return (
     <Expira fim={fim} aviso={expirada}>
       <div style={cores}>
-        <main className="mx-auto max-w-[480px] overflow-x-clip bg-ink">
+        <main className="mx-auto max-w-[480px] overflow-x-clip bg-ink sm:my-8 sm:overflow-clip sm:rounded-[32px] sm:shadow-[0_40px_120px_-40px_rgb(201_162_77/0.35)] sm:ring-1 sm:ring-paper/10">
           {children}
         </main>
 
