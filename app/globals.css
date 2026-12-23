@@ -3,7 +3,7 @@
 @theme inline {
   --font-sans: var(--font-archivo);
   --font-display: var(--font-fraunces);
-  --font-script: var(--font-delafield);
+  --font-script: var(--font-vibes);
 }
 
 /* Sem "inline": as cores viram var(), e cada prévia troca a sua pelo style. */

@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Fraunces, Mrs_Saint_Delafield } from "next/font/google";
+import { Archivo, Fraunces, Great_Vibes } from "next/font/google";
 import { IconSprite } from "@/components/icons";
 import "./globals.css";
 
 const sans = Archivo({ variable: "--font-archivo", subsets: ["latin"], display: "swap" });
 const display = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], display: "swap" });
-const script = Mrs_Saint_Delafield({ variable: "--font-delafield", weight: "400", subsets: ["latin"], display: "swap" });
+const script = Great_Vibes({ variable: "--font-vibes", weight: "400", subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
   // Endereço publicado: necessário para a imagem do link aparecer no direct.

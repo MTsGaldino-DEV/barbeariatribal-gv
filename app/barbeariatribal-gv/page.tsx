@@ -126,10 +126,7 @@ export default function Pagina() {
         </a>
 
         <h1 className="text-center">
-          <span className="block animate-[hero-rise_0.9s_ease-out_0.2s_both] font-display text-[0.95rem] font-black tracking-[0.42em] text-gold-soft uppercase motion-reduce:animate-none">
-            Barbearia
-          </span>
-          <span className="escrita block font-script text-[4.4rem] leading-[1.05] text-paper">Tribal</span>
+          <span className="escrita block font-script text-[5.6rem] leading-[1.1] text-paper">Tribal</span>
         </h1>
         <p className="mt-1 animate-[hero-rise_0.9s_ease-out_1.7s_both] text-center text-[0.7rem] font-semibold tracking-[0.3em] text-paper/80 uppercase motion-reduce:animate-none">
           Corte · barba · desenhos
